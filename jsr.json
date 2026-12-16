@@ -1,0 +1,23 @@
+{
+	"name": "@rabbit-company/passphrase-generator",
+	"version": "1.0.0",
+	"exports": {
+		".": "./src/passphrase.ts",
+		"./eff-short": "./src/eff-short.ts",
+		"./bip39": "./src/bip39.ts",
+		"./bip39/english": "./src/bip39-english.ts"
+	},
+	"publish": {
+		"include": [
+			"LICENSE",
+			"README.md",
+			"src/passphrase.ts",
+			"src/eff-short.ts",
+			"src/wordlists/eff-large.ts",
+			"src/wordlists/eff-short.ts",
+			"src/bip39.ts",
+			"src/bip39-english.ts",
+			"src/wordlists/bip39-english.ts"
+		]
+	}
+}

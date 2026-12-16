@@ -1,0 +1,80 @@
+{
+	"name": "@rabbit-company/passphrase-generator",
+	"version": "1.0.0",
+	"description": "Secure passphrase and BIP39 recovery phrase generator, with the EFF and BIP39 word lists and strength in bits",
+	"main": "./module/passphrase.js",
+	"browser": "./module/passphrase.js",
+	"types": "./module/passphrase.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/passphrase.d.ts",
+			"default": "./module/passphrase.js"
+		},
+		"./eff-short": {
+			"types": "./module/eff-short.d.ts",
+			"default": "./module/eff-short.js"
+		},
+		"./bip39": {
+			"types": "./module/bip39.d.ts",
+			"default": "./module/bip39.js"
+		},
+		"./bip39/english": {
+			"types": "./module/bip39-english.d.ts",
+			"default": "./module/bip39-english.js"
+		}
+	},
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/PassphraseGenerator-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit",
+		"format": "bun fmt",
+		"format:check": "bun fmt --check"
+	},
+	"files": [
+		"module/passphrase.js",
+		"module/passphrase.d.ts",
+		"module/eff-short.js",
+		"module/eff-short.d.ts",
+		"module/bip39.js",
+		"module/bip39.d.ts",
+		"module/bip39-english.js",
+		"module/bip39-english.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/PassphraseGenerator-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/PassphraseGenerator-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"passphrase",
+		"diceware",
+		"generator",
+		"password",
+		"eff",
+		"wordlist",
+		"security",
+		"bip39",
+		"mnemonic",
+		"seed",
+		"crypto-wallet"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"typescript": "^5.9.3"
+	}
+}

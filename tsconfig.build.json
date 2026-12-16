@@ -1,0 +1,7 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": []
+	},
+	"include": ["src/passphrase.ts", "src/eff-short.ts", "src/bip39.ts", "src/bip39-english.ts"]
+}

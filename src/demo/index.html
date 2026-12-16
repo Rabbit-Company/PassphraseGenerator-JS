@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+		/>
+		<title>PassphraseGenerator-JS</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				font-family: system-ui, sans-serif;
+				line-height: 1.5;
+			}
+			body {
+				max-width: 46rem;
+				margin: 2rem auto;
+				padding: 0 1rem;
+			}
+			section {
+				border: 1px solid #8884;
+				border-radius: 0.75rem;
+				padding: 1rem 1.25rem;
+				margin-bottom: 1.5rem;
+			}
+			h2 {
+				margin-top: 0;
+			}
+			label {
+				display: inline-flex;
+				gap: 0.4rem;
+				align-items: center;
+				margin: 0 1.25rem 0.6rem 0;
+			}
+			input[type="number"] {
+				width: 5rem;
+			}
+			textarea {
+				width: 100%;
+				box-sizing: border-box;
+				font: inherit;
+			}
+			.result {
+				font-family: ui-monospace, monospace;
+				font-size: 1.15rem;
+				word-break: break-word;
+				padding: 0.75rem;
+				border-radius: 0.5rem;
+				background: #8881;
+				min-height: 1.5em;
+			}
+			.note {
+				color: #888;
+				font-size: 0.9rem;
+			}
+			button {
+				font: inherit;
+				padding: 0.35rem 0.9rem;
+				margin-right: 0.5rem;
+			}
+		</style>
+	</head>
+	<body>
+		<h1><a href="https://github.com/Rabbit-Company/PassphraseGenerator-JS" target="_blank" rel="noopener">PassphraseGenerator-JS</a></h1>
+		<p class="note">Everything runs in this page. Nothing you generate or enter is sent anywhere.</p>
+
+		<section>
+			<h2>Passphrase</h2>
+			<label>Words <input id="words" type="number" min="1" max="1000" value="6" /></label>
+			<label
+				>Separator
+				<select id="separator">
+					<option value="-" selected>Hyphen (-)</option>
+					<option value=" ">Space</option>
+					<option value=".">Dot (.)</option>
+					<option value="_">Underscore (_)</option>
+					<option value="">None</option>
+				</select>
+			</label>
+			<label
+				>Word list
+				<select id="wordlist">
+					<option value="eff-large" selected>EFF large</option>
+					<option value="eff-short">EFF short</option>
+					<option value="bip39-english">BIP39 English</option>
+				</select>
+			</label>
+			<br />
+			<label><input id="capitalize" type="checkbox" checked /> Capital letters</label>
+			<label><input id="number" type="checkbox" checked /> Add a number</label>
+			<p class="result" id="passphrase"></p>
+			<p class="note" id="strength"></p>
+			<button id="generate">Generate</button>
+			<button id="copy-passphrase">Copy</button>
+		</section>
+
+		<section>
+			<h2>Crypto wallet recovery phrase (BIP39)</h2>
+			<label
+				>Words
+				<select id="mnemonic-words">
+					<option>12</option>
+					<option>15</option>
+					<option>18</option>
+					<option>21</option>
+					<option selected>24</option>
+				</select>
+			</label>
+			<p class="result" id="mnemonic"></p>
+			<button id="generate-mnemonic">Generate</button>
+			<button id="copy-mnemonic">Copy</button>
+
+			<h3>Check a recovery phrase</h3>
+			<textarea id="check-input" rows="3" placeholder="Paste or type a recovery phrase" spellcheck="false" autocomplete="off"></textarea>
+			<p id="check-result" class="note">The result shows here as you type.</p>
+		</section>
+
+		<section>
+			<h2>Performance test</h2>
+			<label>Passphrases <input id="amount" type="number" min="1" max="100000" value="1000" /></label>
+			<button id="start">Start</button>
+			<p id="performance" class="note"></p>
+		</section>
+
+		<p class="note">
+			Word lists by the <a href="https://www.eff.org/dice" target="_blank" rel="noopener">Electronic Frontier Foundation</a> (CC BY 3.0) and from
+			<a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener">BIP39</a> (MIT).
+		</p>
+
+		<script type="module" src="index.js"></script>
+	</body>
+</html>
